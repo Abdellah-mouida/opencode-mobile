@@ -1230,7 +1230,7 @@ export default function SessionScreen() {
           {deps.isAgentRunning && (
             <ActivityIndicator
               size="small"
-              color={deps.isDark ? "#60a5fa" : "#3b82f6"}
+              color="#3B82F6"
               accessibilityLabel={deps.t("chat.statusIndicator.working")}
             />
           )}

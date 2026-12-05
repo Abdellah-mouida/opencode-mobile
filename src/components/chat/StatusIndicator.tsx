@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next"
 import { useEvents } from "../../stores/events"
 import { useSessions } from "../../stores/sessions"
 
+const ACTIVITY_COLOR = "#3B82F6"
+
 interface Props {
   sessionID: string
   isDark: boolean
@@ -14,7 +16,7 @@ export function StatusIndicator({ sessionID, isDark }: Props) {
   const text = useEvents((s) => s.statusText[sessionID])
   const optimistic = useSessions((s) => s.sending[sessionID])
 
-  // SSE status is the source of truth. The optimistic `sending` flag only
+  // SSE status is the source of truth. The optimistic sending flag only
   // covers the gap between the user tapping send and SSE confirming busy.
   // Once SSE reports idle, the indicator hides regardless of the optimistic flag.
   const sseBusy = status && status.type !== "idle"
@@ -26,7 +28,7 @@ export function StatusIndicator({ sessionID, isDark }: Props) {
 
   return (
     <View style={[s.bar, isDark && s.barDark]}>
-      <ActivityIndicator size="small" color="#8b5cf6" />
+      <ActivityIndicator size="small" color={ACTIVITY_COLOR} />
       <Text style={[s.text, isDark && s.textDark]}>{label}</Text>
     </View>
   )
@@ -39,11 +41,14 @@ const s = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 16,
     paddingVertical: 8,
-    backgroundColor: "#f5f3ff",
+    backgroundColor: "rgba(59, 130, 246, 0.08)",
     borderTopWidth: 1,
-    borderTopColor: "#e5e5e5",
+    borderTopColor: "rgba(59, 130, 246, 0.18)",
   },
-  barDark: { backgroundColor: "#1a1a2e", borderTopColor: "#2a2a2a" },
-  text: { fontSize: 13, color: "#6d28d9", fontWeight: "500" },
-  textDark: { color: "#a78bfa" },
+  barDark: {
+    backgroundColor: "rgba(59, 130, 246, 0.12)",
+    borderTopColor: "rgba(59, 130, 246, 0.24)",
+  },
+  text: { fontSize: 13, color: ACTIVITY_COLOR, fontWeight: "500" },
+  textDark: { color: ACTIVITY_COLOR },
 })
